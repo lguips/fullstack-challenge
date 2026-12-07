@@ -1,37 +1,55 @@
-# Como instalar e rodar os projetos (Backend).
-Devemos ter instalado o PostgreSQL na versão 12.x rodando na porta 5432.
+# fullstack-challenge
 
-### Primeiramente devemos criar o arquivo .env na raiz do projeto backend
-Exemplo de string de conexão que devemos ter no nosso arquivo .env.
+Projeto de estudo full stack: um CRUD de **desenvolvedores** e **níveis**, com API em Node.js e interface em React.
 
-Criei o banco com o nome de "devs".
+Cada desenvolvedor tem nome, sexo, data de nascimento, idade, hobby e um nível. Não é possível apagar um nível que ainda tenha desenvolvedores ligados a ele.
 
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/devs?schema=public"
+## Estrutura
 
-Depois do arquivo .env criado, devemos instalar as dependencias com seguinte comando:
-```
+- `backend/`: API REST em Node.js, Express e TypeScript, com Prisma e PostgreSQL. O código é dividido em controllers, services e DTOs.
+- `frontend/`: interface em React, TypeScript e Vite, com Tailwind CSS e componentes do shadcn/ui (Radix). Tem testes em Vitest e Testing Library.
+
+## Rotas da API
+
+| Recurso | Rotas |
+|---|---|
+| Níveis | `GET /niveis`, `GET /niveis/:id`, `POST /niveis`, `PUT /niveis/:id`, `DELETE /niveis/:id` |
+| Desenvolvedores | `GET /desenvolvedores`, `GET /desenvolvedores/:id`, `POST /desenvolvedores`, `PUT /desenvolvedores/:id`, `DELETE /desenvolvedores/:id` |
+
+## Como rodar
+
+### Back-end
+
+Precisa do PostgreSQL rodando na porta 5432.
+
+1. Entre em `backend/` e crie o arquivo `.env`:
+
+   ```
+   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/devs?schema=public"
+   ```
+
+2. Instale as dependências, crie as tabelas e inicie:
+
+   ```bash
+   npm install
+   npx prisma migrate dev
+   npm run dev
+   ```
+
+A API sobe em `http://localhost:3333`.
+
+### Front-end
+
+Com o back-end rodando, em outro terminal:
+
+```bash
+cd frontend
 npm install
-```
-
-Depois de instalado podemos rodar o projeto com o comando:
-```
 npm run dev
 ```
 
-O projeto backend será iniciado na porta 3333.
+### Testes do front-end
 
-# Como instalar e rodar os projetos (Frontend).
-Entrar na pasta frontend e instalar as dependências com o comando:
-```
-npm install
-```
-
-Rodar o projeto em modo de desenvolvimento com o comando:
-```
-npm run dev
-```
-
-Os testes poderão ser rodados com o comando:
-```
+```bash
 npm run test
 ```
